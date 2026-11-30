@@ -106,6 +106,12 @@ export default function FeaturedResearch() {
           </div>
         </PageContainer>
       ) : null}
+
+      <PageContainer width="standard">
+        <p className={styles.link}>
+          <Link href="/publications">View all publications →</Link>
+        </p>
+      </PageContainer>
     </HomeSection>
   );
 }

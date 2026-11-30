@@ -54,6 +54,7 @@
 }
 
 .secondary {
+  margin-bottom: var(--space-8);
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-12);
