@@ -4,11 +4,10 @@ import GroupSpotlight from "@/components/home/GroupSpotlight";
 import FeaturedResearch from "@/components/home/FeaturedResearch";
 import LatestNews from "@/components/home/LatestNews";
 import JoinCTA from "@/components/home/JoinCTA";
-import { siteConfig } from "@/content";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  description: siteConfig.description,
+  description: "We design porous materials and membranes for applications in energy and the environment.",
   path: "/",
 });
 

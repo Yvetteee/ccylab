@@ -14,7 +14,7 @@ import styles from "./page.module.css";
 
 export const metadata = createPageMetadata({
   title: "People",
-  description: "Members of The Ye Group at Nanyang Technological University.",
+  description: "Meet the researchers and students in the Ye Group at NTU.",
   path: "/people",
 });
 

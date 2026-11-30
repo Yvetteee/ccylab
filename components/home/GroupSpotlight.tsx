@@ -27,7 +27,7 @@ export default function GroupSpotlight() {
             one another and shaping new ideas together.
           </p>
           <p className={styles.link}>
-            <Link href="/people">Meet the group →</Link>
+            <Link href="/people">People →</Link>
           </p>
         </div>
       </PageContainer>

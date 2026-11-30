@@ -57,7 +57,7 @@ export default function ResearchOverview() {
       </PageContainer>
 
       <PageContainer width="standard" className={styles.allLink}>
-        <Link href="/research">View all research →</Link>
+        <Link href="/research">Research →</Link>
       </PageContainer>
     </HomeSection>
   );

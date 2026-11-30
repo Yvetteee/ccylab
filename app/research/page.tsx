@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 export const metadata = createPageMetadata({
   title: "Research",
   description:
-    "We design porous materials and develop membrane technologies to tackle pressing challenges in energy and the environment — from materials to membranes to real-world applications.",
+    "Explore the group's work on porous materials, membrane design and selective transport.",
   path: "/research",
 });
 

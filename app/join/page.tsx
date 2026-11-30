@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Join Us",
   description:
-    "Opportunities to study and work with the research group — PhD and postdoctoral positions.",
+    "Explore PhD and postdoctoral opportunities with the Ye Group at NTU.",
   path: "/join",
 });
 

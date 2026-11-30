@@ -38,7 +38,7 @@ export default function JoinCTA() {
           </p>
         ) : null}
         <p className={styles.link}>
-          <Link href="/join">View opportunities →</Link>
+          <Link href="/join">Join Us →</Link>
         </p>
       </PageContainer>
     </HomeSection>

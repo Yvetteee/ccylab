@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/content/site";
 
 interface PageMetadataInput {
-  /** Page title; omit on the home page so the layout default is used. */
+  /** The home page uses the full group wordmark when no page title is supplied. */
   title?: string;
   description: string;
   /** Absolute path starting with "/", e.g. "/research". */
@@ -22,11 +22,11 @@ export function createPageMetadata({
   const url = new URL(path, siteConfig.url);
 
   return {
-    ...(title ? { title } : {}),
+    title: title ?? { absolute: siteConfig.wordmark },
     description,
     alternates: { canonical: url.toString() },
     openGraph: {
-      ...(title ? { title: `${title} | ${siteConfig.name}` } : { title: siteConfig.name }),
+      title: title ? `${title} | ${siteConfig.name}` : siteConfig.wordmark,
       description,
       url: url.toString(),
       siteName: siteConfig.name,
