@@ -4,15 +4,17 @@ The Ye Group at Nanyang Technological University publishes its research, publica
 
 ## Production and maintenance branches
 
-| Item | Verified baseline on 2026-11-25 |
+| Item | Production and maintenance reference |
 | --- | --- |
 | Hosting | Vercel project `shaonianradius-4833/ccylab-v2` |
 | Public and fallback URLs | [Canonical website](https://www.ccylab.com/), [permanent apex redirect](https://ccylab.com/), [stable Vercel alias](https://ccylab-v2.vercel.app/) |
-| Live website deployment | `dpl_CDyqiByvYa9VEz2Mp1RgWey7rSEu`, from source `c9428ce3455b2414103f59ec1328b725d757fce1` |
-| Live application Worker | `application-submit-production`, version `2f91c9bb-c489-48b9-a3c2-0e8bde05ea17` |
-| Indexed pre-activation rollback | `dpl_A7rMVanqRS8UJBn7eUWDBG3qKu7h`, from source `15029e994439f1eea69d4d625271b1ca2a60df47`. Restores the website with online submission disabled. |
+| Website deployment serving `www.ccylab.com` (checked 2026-12-02) | `dpl_8ChYEtGpo2oC4Wch1vBTEpVvzZ8j`, ready on 2026-11-30 at 22:07 UTC+8, from [commit `04750c12ec29`](https://github.com/Yvetteee/ccylab/commit/04750c12ec29682d820b1ae27e8ccd51bee44369) on `website-v2`. |
+| Application Worker at acceptance (2026-11-25) | `application-submit-production`, version `2f91c9bb-c489-48b9-a3c2-0e8bde05ea17` |
+| Pre-activation rollback recorded 2026-11-25 | `dpl_A7rMVanqRS8UJBn7eUWDBG3qKu7h`, from source `15029e994439f1eea69d4d625271b1ca2a60df47`. Restores the website with online submission disabled. |
 | `website-v2` | Active maintenance branch. Documentation-only commits can advance Git HEAD independently of the live source. |
 | `main` | Frozen legacy GitHub Pages source. [The retained Pages URL](https://yvetteee.github.io/ccylab/) redirects to the public site. |
+
+To check what is serving the site now, look up `www.ccylab.com` in Vercel under the `shaonianradius-4833` team. Confirm that the project is `ccylab-v2` and the target is `production`. The response gives the deployment ID in `id` and the source commit in `meta.githubCommitSha`. [Vercel deployment lookup](https://vercel.com/docs/rest-api/deployments/get-a-deployment-by-id-or-url)
 
 The Squarespace account owner manages domain registration, renewal and payment. The DNS administrator maintains the authoritative web and mail records. The Vercel operator maintains the `www` and apex domain associations, verifies the HTTPS redirect and checks managed TLS provisioning and renewal. The Resend administrator monitors `send.ccylab.com` verification and coordinates changes to its sending records with the DNS administrator. Routine website content releases use the existing Cloudflare, Resend and DNS configuration. [Phase 1 and Phase 2 release record](docs/history/PRODUCTION-RELEASE-PHASE-1-AND-2-2026-11.md) · [Vercel certificate renewal](https://vercel.com/docs/domains/working-with-ssl#automatic-certificate-renewal)
 
@@ -54,7 +56,7 @@ git diff --check
 
 For docs-only updates, review links and scope and run `git diff --check`. `ccylab-v2` has no Git deploy link and the repository has no release workflow, so this handover push leaves the live deployment in place.
 
-For a website-only failure, run `vercel rollback <previous-healthy-deployment> --scope shaonianradius-4833` and verify the canonical URLs, indexing and both application pages. As of this handover, `dpl_CDyqiByvYa9VEz2Mp1RgWey7rSEu` is the verified website deployment with working forms. Rollback restores the target build's application and indexing settings. Use the pre-activation rollback above when intentionally disabling intake. [Vercel deploy](https://vercel.com/docs/cli/deploy) · [Vercel promote](https://vercel.com/docs/cli/promote) · [Vercel rollback](https://vercel.com/docs/cli/rollback)
+For a website-only failure, run `vercel rollback <previous-healthy-deployment> --scope shaonianradius-4833` and verify the canonical URLs, indexing and both application pages. The 2026-11-25 acceptance check verified working forms on `dpl_CDyqiByvYa9VEz2Mp1RgWey7rSEu`, from source `c9428ce3455b2414103f59ec1328b725d757fce1`. Rollback restores the target build's application and indexing settings. Use the pre-activation rollback above when intentionally disabling intake. [Vercel deploy](https://vercel.com/docs/cli/deploy) · [Vercel promote](https://vercel.com/docs/cli/promote) · [Vercel rollback](https://vercel.com/docs/cli/rollback)
 
 ## Online applications
 
