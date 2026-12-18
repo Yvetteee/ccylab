@@ -19,6 +19,18 @@ import type { NewsItem } from "@/types/content";
  */
 export const newsItems: NewsItem[] = [
   {
+    id: "news-year-end-dinner-2026",
+    title: "Ye Group Year-End Dinner",
+    date: "2026-12-01",
+    displayDate: "Dec 2026",
+    summary:
+      "We gathered around the hot pot for our year-end dinner. Thank you to everyone who made 2026 such a memorable year for the Ye Group!",
+    category: "Team",
+    image: "/images/news/year-end-dinner-2026.jpg",
+    imageAlt: "Ye Group members sharing hot pot at the 2026 year-end dinner",
+    featuredOnNews: true,
+  },
+  {
     id: "news-pengfei-dong-2026-11",
     title: "Welcome Dr. Pengfei Dong to the group",
     date: "2026-11-01",
@@ -58,7 +70,6 @@ export const newsItems: NewsItem[] = [
     category: "Team",
     image: "/images/news/group-dinner-2026-08-14.jpg",
     imageAlt: "Ye Group members gathered for the August 2026 group dinner",
-    featuredOnNews: true,
   },
   {
     id: "news-phd-cohort-2026-08",
