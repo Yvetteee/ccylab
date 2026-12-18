@@ -14,6 +14,16 @@ export function newsSlug(news: { id: string }): string {
   return news.id.startsWith("news-") ? news.id.slice("news-".length) : news.id;
 }
 
+/** Keep uncropped artwork in its usual frame unless a photo opts into a crop. */
+export function newsImageFrame(crop: NewsItem["imageCrop"], defaultRatio: string) {
+  if (!crop) return { ratio: defaultRatio, fit: "contain" as const };
+  return {
+    ratio: crop.aspectRatio,
+    fit: "cover" as const,
+    imgStyle: { objectPosition: crop.objectPosition },
+  };
+}
+
 /**
  * Group news by year (newest first within each year), newest years first.
  * The News page renders one chronology per year.

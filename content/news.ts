@@ -27,6 +27,7 @@ export const newsItems: NewsItem[] = [
       "We gathered around the hot pot for our year-end dinner. Thank you to everyone who made 2026 such a memorable year for the Ye Group!",
     category: "Team",
     image: "/images/news/year-end-dinner-2026.jpg",
+    imageCrop: { aspectRatio: "8 / 5", objectPosition: "center bottom" },
     imageAlt: "Ye Group members sharing hot pot at the 2026 year-end dinner",
     featuredOnNews: true,
   },

@@ -64,12 +64,12 @@ export default async function NewsStoryPage({ params }: NewsStoryPageProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {/* Natural aspect: story images keep their intrinsic composition
-                (portrait covers included) — no frame crop, no stretching. */}
+            {/* The optional crop only affects the inline view. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={news.image}
               alt={news.imageAlt ?? `Photo for ${news.title}`}
+              style={news.imageCrop && { ...news.imageCrop, objectFit: "cover" }}
             />
             <span className={styles.imageHint}>
               View full-size image →

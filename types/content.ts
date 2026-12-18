@@ -224,6 +224,8 @@ export interface NewsItem {
   showOnHome?: boolean;
   /** Concrete alt text for `image` — describes what is actually visible. */
   imageAlt?: string;
+  /** Optional display crop. The full-size link always opens the original. */
+  imageCrop?: { aspectRatio: string; objectPosition: string };
   /**
    * Optional Home-specific cover for the horizontal Lab News thumbnail.
    * Only for items whose `image` composition does not suit the 4:3

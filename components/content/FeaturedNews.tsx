@@ -2,7 +2,7 @@ import type { NewsItem } from "@/types/content";
 import Link from "next/link";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { newsDateDisplay, newsDateTime } from "@/lib/format";
-import { newsSlug } from "@/lib/news";
+import { newsImageFrame, newsSlug } from "@/lib/news";
 import styles from "./FeaturedNews.module.css";
 
 interface FeaturedNewsProps {
@@ -24,6 +24,7 @@ export default function FeaturedNews({ news }: FeaturedNewsProps) {
   const href = news.externalUrl;
   const detailHref = `/news/${newsSlug(news)}`;
   const alt = news.imageAlt ?? `Photo for ${news.title}`;
+  const frame = newsImageFrame(news.imageCrop, "3 / 2");
 
   return (
     <article className={styles.featured}>
@@ -33,8 +34,7 @@ export default function FeaturedNews({ news }: FeaturedNewsProps) {
             <ResponsiveImage
               src={news.image}
               alt={alt}
-              ratio="3 / 2"
-              fit="contain"
+              {...frame}
               sizes="100vw"
               className={styles.image}
             />
@@ -44,8 +44,7 @@ export default function FeaturedNews({ news }: FeaturedNewsProps) {
             <ResponsiveImage
               src={news.image}
               alt={alt}
-              ratio="3 / 2"
-              fit="contain"
+              {...frame}
               sizes="100vw"
               className={styles.image}
             />

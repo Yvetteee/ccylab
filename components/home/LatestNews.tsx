@@ -4,7 +4,7 @@ import HomeSection from "./HomeSection";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { sortedNews } from "@/content";
 import { newsDateDisplay, newsDateTime } from "@/lib/format";
-import { newsSlug } from "@/lib/news";
+import { newsImageFrame, newsSlug } from "@/lib/news";
 import styles from "./LatestNews.module.css";
 
 /**
@@ -46,8 +46,7 @@ export default function LatestNews() {
                     <ResponsiveImage
                       src={cover}
                       alt=""
-                      ratio="4 / 3"
-                      fit="contain"
+                      {...newsImageFrame(news.homeImage ? undefined : news.imageCrop, "4 / 3")}
                       sizes="(min-width: 1024px) 300px, (min-width: 640px) 248px, 100vw"
                       className={styles.thumb}
                     />
